@@ -1,11 +1,16 @@
+import logging
 import re
 
+log = logging.getLogger(__name__)
 
 EMAIL_RE = re.compile(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$")
 
 
 def validate_email(email: str) -> bool:
-    return bool(EMAIL_RE.match(email))
+    result = bool(EMAIL_RE.match(email))
+    if not result:
+        log.debug("Invalid email: %s", email)
+    return result
 
 
 def sanitize_input(value: str, max_len: int = 256) -> str:
