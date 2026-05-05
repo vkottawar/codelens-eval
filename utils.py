@@ -15,3 +15,7 @@ def sanitize_input(value: str, max_len: int = 256) -> str:
 def paginate(items: list, page: int, page_size: int = 20) -> list:
     start = page * page_size
     return items[start: start + page_size]
+
+
+def format_error(code: int, msg: str) -> dict:
+    return {"error": msg, "code": code}
